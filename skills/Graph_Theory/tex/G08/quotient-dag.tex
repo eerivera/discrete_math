@@ -1,0 +1,24 @@
+\documentclass[border=10pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth, thick,
+  class/.style={ellipse,draw,minimum height=10mm,inner sep=5pt}]
+% Each vertex is a set of vertices from the original digraph.
+\node[class] (a) at (0,0) {$\lbrace a\rbrace$};
+\node[class] (bcde) at (3,0) {$\lbrace b,c,d,e\rbrace$};
+\node[class] (fgh) at (7,0) {$\lbrace f,g,h\rbrace$};
+\node[class] (i) at (6,-2.5) {$\lbrace i\rbrace$};
+\node[class] (j) at (2.5,-2.5) {$\lbrace j\rbrace$};
+% Include an edge for every pair of distinct classes connected by an
+% original edge, even when an alternative, longer path also exists.
+\path[->]
+  (a) edge (bcde)
+  (bcde) edge (fgh)
+  (bcde) edge (i)
+  (bcde) edge (j)
+  (fgh) edge (i)
+  (i) edge (j);
+\end{tikzpicture}
+\end{document}

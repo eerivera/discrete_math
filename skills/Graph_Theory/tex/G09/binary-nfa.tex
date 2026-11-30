@@ -1,0 +1,27 @@
+\documentclass[border=10pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,automata}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,thick,auto,initial text={},
+  every state/.style={circle,draw,minimum size=9mm,inner sep=2pt},
+  every loop/.style={min distance=13mm}]
+\node[state,initial] (s1) at (0,0) {$1$};
+\node[state] (s2) at (2.5,1.5) {$2$};
+\node[state] (s3) at (2.5,-1.5) {$3$};
+\node[state] (s4) at (5.5,1.5) {$4$};
+\node[state] (s5) at (5.5,-1.5) {$5$};
+\node[state,accepting] (s6) at (8,0) {$6$};
+% The two 0-edges from state 1 make this automaton nondeterministic.
+\path[->]
+  (s1) edge node {$0$} (s2)
+  (s1) edge node[swap] {$0$} (s3)
+  (s2) edge[loop above] node {$1$} (s2)
+  (s2) edge node {$0$} (s4)
+  (s3) edge[loop below] node {$1$} (s3)
+  (s3) edge node[swap] {$1$} (s5)
+  (s4) edge[loop above] node {$1$} (s4)
+  (s4) edge node {$0$} (s6)
+  (s5) edge node[swap] {$0$} (s6);
+\end{tikzpicture}
+\end{document}

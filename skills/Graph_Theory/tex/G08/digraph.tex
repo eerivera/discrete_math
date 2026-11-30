@@ -1,0 +1,41 @@
+\documentclass[border=10pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth, thick,
+  vertex/.style={circle,draw,fill=white,minimum size=8mm,inner sep=1pt},
+  every loop/.style={min distance=12mm}]
+% Place the vertices; each edge below is directed from its first endpoint
+% to its second endpoint. Coordinates affect only the layout.
+\node[vertex] (a) at (0,0) {$a$};
+\node[vertex] (b) at (2,2) {$b$};
+\node[vertex] (c) at (5,2) {$c$};
+\node[vertex] (d) at (2,-1) {$d$};
+\node[vertex] (e) at (5,-1) {$e$};
+\node[vertex] (f) at (8,1) {$f$};
+\node[vertex] (g) at (8,-2) {$g$};
+\node[vertex] (h) at (10,0) {$h$};
+\node[vertex] (i) at (5,-3.5) {$i$};
+\node[vertex] (j) at (2,-3.5) {$j$};
+\path[->]
+  (a) edge (b)
+  (a) edge (d)
+  (b) edge (d)
+  (b) edge (e)
+  (c) edge (b)
+  (c) edge (f)
+  (d) edge (e)
+  (d) edge (j)
+  (e) edge (c)
+  (e) edge (f)
+  (e) edge (g)
+  (e) edge (i)
+  (f) edge[loop above] (f)
+  (f) edge (h)
+  (g) edge (f)
+  (g) edge (i)
+  (h) edge (g)
+  (i) edge (j);
+\end{tikzpicture}
+\end{document}

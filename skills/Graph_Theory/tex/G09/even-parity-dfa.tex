@@ -1,0 +1,19 @@
+\documentclass[border=10pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,automata}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,thick,auto,initial text={},
+  every state/.style={circle,draw,minimum size=9mm,inner sep=2pt},
+  every loop/.style={min distance=13mm}]
+% A double circle marks an accepting state; the incoming arrow marks
+% the initial state. State 1 means an even number of 1s so far.
+\node[state,initial,accepting] (s1) at (0,0) {$1$};
+\node[state] (s2) at (4,0) {$2$};
+\path[->]
+  (s1) edge[loop above] node {$0$} (s1)
+  (s2) edge[loop above] node {$0$} (s2)
+  (s1) edge[bend left=18] node {$1$} (s2)
+  (s2) edge[bend left=18] node {$1$} (s1);
+\end{tikzpicture}
+\end{document}

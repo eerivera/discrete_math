@@ -1,0 +1,29 @@
+\documentclass[border=10pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,automata,shapes.geometric}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,thick,auto,initial text={},
+  every state/.style={ellipse,draw,minimum height=10mm,inner sep=4pt},
+  every loop/.style={min distance=13mm}]
+% Each label is the set of possible states of binary-nfa.tex.
+% A subset is accepting exactly when it contains NFA state 6.
+\node[state,initial] (s1) at (0,0) {$\lbrace1\rbrace$};
+\node[state] (s23) at (2.5,0) {$\lbrace2,3\rbrace$};
+\node[state] (s235) at (5.5,0) {$\lbrace2,3,5\rbrace$};
+\node[state] (s4) at (3.5,-2.5) {$\lbrace4\rbrace$};
+\node[state,accepting] (s46) at (7,-2.5) {$\lbrace4,6\rbrace$};
+\node[state,accepting] (s6) at (5.5,-4.5) {$\lbrace6\rbrace$};
+% Omitted transitions go to a rejecting dead state (not drawn).
+\path[->]
+  (s1) edge node {$0$} (s23)
+  (s23) edge node {$1$} (s235)
+  (s23) edge node[swap] {$0$} (s4)
+  (s235) edge[loop above] node {$1$} (s235)
+  (s235) edge node {$0$} (s46)
+  (s4) edge[loop left] node {$1$} (s4)
+  (s4) edge node[swap] {$0$} (s6)
+  (s46) edge node {$1$} (s4)
+  (s46) edge node {$0$} (s6);
+\end{tikzpicture}
+\end{document}
